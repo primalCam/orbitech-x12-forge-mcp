@@ -1,0 +1,151 @@
+{
+  "scrubbed_edi": "ISA*00*          *00*          *ZZ*METROCLINIC    *ZZ*ACMEPAYER      *261215*0915*^*00501*000000201*0*P*:~\nGS*HC*METROCLINIC*ACMEPAYER*20261215*0915*201*X*005010X222A1~\nST*837*0001*005010X222A1~\nBHT*0019*00*CLMREF001*20261215*0915*CH~\nNM1*41*2*METRO CLINIC LLC*****46*METRO01~\nNM1*40*2*ACME HEALTH PLAN*****46*ACME01~\nHL*1**20*1~\nNM1*85*2*METRO CLINIC LLC*****XX*1234567893~\nN3*100 MEDICAL PLAZA~\nN4*CHARLOTTE*NC*28202~\nHL*2*1*22*0~\nNM1*IL*1*PHI_F021C3AB155B*PHI_01165B9EE6C2****MI*PHI_8426866E9BF8~\nN3*REDACTED ADDRESS*~\nN4*REDACTED*NC*00000~\nDMG*D8*19850101*F~\nREF*SY*PHI_B3D6596BE264~\nPER*IC*REDACTED*TE*0000000000*EM*redacted@example.invalid~\nCLM*PHI_A3FB3E71BABC*500.00***11:B:1*Y*A*Y*Y~\nHI*ABK:I10*ABF:E119~\nLX*1~\nSV1*HC:99214*300.00*UN*1***1~\nDTP*472*D8*20260101~\nLX*2~\nSV1*HC:93000*200.00*UN*1***1:2~\nDTP*472*D8*20260101~\nSE*24*0001~\nGE*1*201~\nIEA*1*000000201~",
+  "identifiers_scrubbed": 16,
+  "categories_scrubbed": {
+    "name": 3,
+    "member_id": 1,
+    "street_address": 2,
+    "city": 1,
+    "zip_code": 1,
+    "date_of_birth": 1,
+    "ssn": 1,
+    "contact_name": 1,
+    "phone": 1,
+    "email": 1,
+    "account_number": 1,
+    "date": 2
+  },
+  "join_key_mode": "hmac_sha256",
+  "segments_preserved": 28,
+  "valid_x12_structure": true,
+  "replacements_sample": [
+    {
+      "segment_index": 11,
+      "segment_id": "NM1",
+      "element_position": 3,
+      "category": "name",
+      "original_preview": "D***E",
+      "replacement": "PHI_F021C3AB155B"
+    },
+    {
+      "segment_index": 11,
+      "segment_id": "NM1",
+      "element_position": 4,
+      "category": "name",
+      "original_preview": "J***E",
+      "replacement": "PHI_01165B9EE6C2"
+    },
+    {
+      "segment_index": 11,
+      "segment_id": "NM1",
+      "element_position": 5,
+      "category": "name",
+      "original_preview": "**",
+      "replacement": ""
+    },
+    {
+      "segment_index": 11,
+      "segment_id": "NM1",
+      "element_position": 9,
+      "category": "member_id",
+      "original_preview": "M***9",
+      "replacement": "PHI_8426866E9BF8"
+    },
+    {
+      "segment_index": 12,
+      "segment_id": "N3",
+      "element_position": 1,
+      "category": "street_address",
+      "original_preview": "7***E",
+      "replacement": "REDACTED ADDRESS"
+    },
+    {
+      "segment_index": 12,
+      "segment_id": "N3",
+      "element_position": 2,
+      "category": "street_address",
+      "original_preview": "A***B",
+      "replacement": ""
+    },
+    {
+      "segment_index": 13,
+      "segment_id": "N4",
+      "element_position": 1,
+      "category": "city",
+      "original_preview": "S***D",
+      "replacement": "REDACTED"
+    },
+    {
+      "segment_index": 13,
+      "segment_id": "N4",
+      "element_position": 3,
+      "category": "zip_code",
+      "original_preview": "0***2",
+      "replacement": "00000"
+    },
+    {
+      "segment_index": 14,
+      "segment_id": "DMG",
+      "element_position": 2,
+      "category": "date_of_birth",
+      "original_preview": "1***2",
+      "replacement": "19850101"
+    },
+    {
+      "segment_index": 15,
+      "segment_id": "REF",
+      "element_position": 2,
+      "category": "ssn",
+      "original_preview": "9***1",
+      "replacement": "PHI_B3D6596BE264"
+    },
+    {
+      "segment_index": 16,
+      "segment_id": "PER",
+      "element_position": 2,
+      "category": "contact_name",
+      "original_preview": "J***E",
+      "replacement": "REDACTED"
+    },
+    {
+      "segment_index": 16,
+      "segment_id": "PER",
+      "element_position": 4,
+      "category": "phone",
+      "original_preview": "5***7",
+      "replacement": "0000000000"
+    },
+    {
+      "segment_index": 16,
+      "segment_id": "PER",
+      "element_position": 6,
+      "category": "email",
+      "original_preview": "j***m",
+      "replacement": "redacted@example.invalid"
+    },
+    {
+      "segment_index": 17,
+      "segment_id": "CLM",
+      "element_position": 1,
+      "category": "account_number",
+      "original_preview": "A***1",
+      "replacement": "PHI_A3FB3E71BABC"
+    },
+    {
+      "segment_index": 21,
+      "segment_id": "DTP",
+      "element_position": 3,
+      "category": "date",
+      "original_preview": "2***1",
+      "replacement": "20260101"
+    },
+    {
+      "segment_index": 24,
+      "segment_id": "DTP",
+      "element_position": 3,
+      "category": "date",
+      "original_preview": "2***1",
+      "replacement": "20260101"
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+{
+  "delimiters": {
+    "element": "*",
+    "component": ":",
+    "repetition": "^",
+    "segment": "~",
+    "lineEnding": "\n"
+  },
+  "isaRawLength": 106,
+  "isaElementCount": 16,
+  "senderQualifier": "ZZ",
+  "senderId": "METROCLINIC",
+  "receiverQualifier": "ZZ",
+  "receiverId": "ACMEPAYER",
+  "date": "261215",
+  "time": "0915",
+  "version": "00501",
+  "controlNumber": "000000201",
+  "usageIndicator": "P",
+  "functionalGroups": [
+    {
+      "functionalIdCode": "HC",
+      "senderCode": "METROCLINIC",
+      "receiverCode": "ACMEPAYER",
+      "date": "20261215",
+      "time": "0915",
+      "controlNumber": "201",
+      "responsibleAgency": "X",
+      "version": "005010X222A1",
+      "transactions": [
+        {
+          "transactionSetId": "837",
+          "controlNumber": "0001",
+          "implementationConvention": "005010X222A1",
+          "segments": [
+            {
+              "id": "ST",
+              "elements": [
+                "837",
+                "0001",
+                "005010X222A1"
+              ],
+              "index": 2,
+              "raw": "ST*837*0001*005010X222A1"
+            },
+            {
+              "id": "BHT",
+              "elements": [
+                "0019",
+                "00",
+                "CLMREF001",
+                "20261215",
+                "0915",
+                "CH"
+              ],
+              "index": 3,
+              "raw": "BHT*0019*00*CLMREF001*20261215*0915*CH"
+            },
+            {
+              "id": "NM1",
+              "elements": [
+                "41",
+                "2",
+                "METRO CLINIC LLC",
+                "",
+                "",
+                "",
+                "",
+                "46",
+                "METRO01"
+              ],
+              "index": 4,
+              "raw": "NM1*41*2*METRO CLINIC LLC*****46*METRO01"
+            },
+            {
+              "id": "NM1",
+              "elements": [
+                "40",
+                "2",
+                "ACME HEALTH PLAN",
+                "",
+                "",
+                "",
+                "",
+                "46",
+                "ACME01"
+              ],
+              "index": 5,
+              "raw": "NM1*40*2*ACME HEALTH PLAN*****46*ACME01"
+            },
+            {
+              "id": "HL",
+              "elements": [
+                "1",
+                "",
+                "20",
+                "1"
+              ],
+              "index": 6,
+              "raw": "HL*1**20*1"
+            },
+            {
+              "id": "NM1",
+              "elements": [
+                "85",
+                "2",
+                "METRO CLINIC LLC",
+                "",
+                "",
+                "",
+                "",
+                "XX",
+                "1234567893"
+              ],
+              "index": 7,
+              "raw": "NM1*85*2*METRO CLINIC LLC*****XX*1234567893"
+            },
+            {
+              "id": "N3",
+              "elements": [
+                "100 MEDICAL PLAZA"
+              ],
+              "index": 8,
+              "raw": "N3*100 MEDICAL PLAZA"
+            },
+            {
+              "id": "N4",
+              "elements": [
+                "CHARLOTTE",
+                "NC",
+                "28202"
+              ],
+              "index": 9,
+              "raw": "N4*CHARLOTTE*NC*28202"
+            },
+            {
+              "id": "HL",
+              "elements": [
+                "2",
+                "1",
+                "22",
+                "0"
+              ],
+              "index": 10,
+              "raw": "HL*2*1*22*0"
+            },
+            {
+              "id": "NM1",
+              "elements": [
+                "IL",
+                "1",
+                "DOE",
+                "JANE",
+                "M",
+                "",
+                "",
+                "MI",
+                "MEM123456789"
+              ],
+              "index": 11,
+              "raw": "NM1*IL*1*DOE*JANE*M***MI*MEM123456789"
+            },
+            {
+              "id": "N3",
+              "elements": [
+                "742 EVERGREEN TERRACE",
+                "APT 4B"
+              ],
+              "index": 12,
+              "raw": "N3*742 EVERGREEN TERRACE*APT 4B"
+            },
+            {
+              "id": "N4",
+              "elements": [
+                "SPRINGFIELD",
+                "NC",
+                "03612"
+              ],
+              "index": 13,
+              "raw": "N4*SPRINGFIELD*NC*03612"
+            },
+            {
+              "id": "DMG",
+              "elements": [
+                "D8",
+                "19850412",
+                "F"
+              ],
+              "index": 14,
+              "raw": "DMG*D8*19850412*F"
+            },
+            {
+              "id": "REF",
+              "elements": [
+                "SY",
+                "987654321"
+              ],
+              "index": 15,
+              "raw": "REF*SY*987654321"
+            },
+            {
+              "id": "PER",
+              "elements": [
+                "IC",
+                "JANE DOE",
+                "TE",
+                "5551234567",
+                "EM",
+                "jane.doe@example.com"
+              ],
+              "index": 16,
+              "raw": "PER*IC*JANE DOE*TE*5551234567*EM*jane.doe@example.com"
+            },
+            {
+              "id": "CLM",
+              "elements": [
+                "ACCT-99881",
+                "500.00",
+                "",
+                "",
+                "11:B:1",
+                "Y",
+                "A",
+                "Y",
+                "Y"
+              ],
+              "index": 17,
+              "raw": "CLM*ACCT-99881*500.00***11:B:1*Y*A*Y*Y"
+            },
+            {
+              "id": "HI",
+              "elements": [
+                "ABK:I10",
+                "ABF:E119"
+              ],
+              "index": 18,
+              "raw": "HI*ABK:I10*ABF:E119"
+            },
+            {
+              "id": "LX",
+              "elements": [
+                "1"
+              ],
+              "index": 19,
+              "raw": "LX*1"
+            },
+            {
+              "id": "SV1",
+              "elements": [
+                "HC:99214",
+                "300.00",
+                "UN",
+                "1",
+                "",
+                "",
+                "1"
+              ],
+              "index": 20,
+              "raw": "SV1*HC:99214*300.00*UN*1***1"
+            },
+            {
+              "id": "DTP",
+              "elements": [
+                "472",
+                "D8",
+                "20261201"
+              ],
+              "index": 21,
+              "raw": "DTP*472*D8*20261201"
+            },
+            {
+              "id": "LX",
+              "elements": [
+                "2"
+              ],
+              "index": 22,
+              "raw": "LX*2"
+            },
+            {
+              "id": "SV1",
+              "elements": [
+                "HC:93000",
+                "200.00",
+                "UN",
+                "1",
+                "",
+                "",
+                "1:2"
+              ],
+              "index": 23,
+              "raw": "SV1*HC:93000*200.00*UN*1***1:2"
+            },
+            {
+              "id": "DTP",
+              "elements": [
+                "472",
+                "D8",
+                "20261201"
+              ],
+              "index": 24,
+              "raw": "DTP*472*D8*20261201"
+            },
+            {
+              "id": "SE",
+              "elements": [
+                "24",
+                "0001"
+              ],
+              "index": 25,
+              "raw": "SE*24*0001"
+            }
+          ],
+          "segmentCountDeclared": 24,
+          "segmentCountActual": 24,
+          "trailerControlNumber": "0001",
+          "parsed": {
+            "transactionType": "837P",
+            "claims": [
+              {
+                "claimId": "ACCT-99881",
+                "totalCharge": 500,
+                "facilityCode": "11",
+                "frequencyCode": "1",
+                "subscriber": {
+                  "entityCode": "IL",
+                  "name": "JANE M DOE",
+                  "firstName": "JANE",
+                  "middleName": "M",
+                  "idQualifier": "MI",
+                  "id": "MEM123456789",
+                  "address": {
+                    "line1": "742 EVERGREEN TERRACE",
+                    "line2": "APT 4B",
+                    "city": "SPRINGFIELD",
+                    "state": "NC",
+                    "postalCode": "03612"
+                  }
+                },
+                "diagnoses": [
+                  {
+                    "qualifier": "ABK",
+                    "code": "I10",
+                    "isPrincipal": true
+                  },
+                  {
+                    "qualifier": "ABF",
+                    "code": "E119",
+                    "isPrincipal": false
+                  }
+                ],
+                "serviceLines": [
+                  {
+                    "lineNumber": "1",
+                    "procedureQualifier": "HC",
+                    "procedureCode": "99214",
+                    "modifiers": [],
+                    "chargeAmount": 300,
+                    "unitBasis": "UN",
+                    "units": 1,
+                    "diagnosisPointers": [
+                      "1"
+                    ],
+                    "serviceDate": "20261201"
+                  },
+                  {
+                    "lineNumber": "2",
+                    "procedureQualifier": "HC",
+                    "procedureCode": "93000",
+                    "modifiers": [],
+                    "chargeAmount": 200,
+                    "unitBasis": "UN",
+                    "units": 1,
+                    "diagnosisPointers": [
+                      "1",
+                      "2"
+                    ],
+                    "serviceDate": "20261201"
+                  }
+                ],
+                "dates": []
+              }
+            ],
+            "totalCharges": 500,
+            "bht": {
+              "hierarchicalStructureCode": "0019",
+              "purposeCode": "00",
+              "referenceId": "CLMREF001",
+              "date": "20261215",
+              "time": "0915"
+            },
+            "submitter": {
+              "entityCode": "41",
+              "name": "METRO CLINIC LLC",
+              "idQualifier": "46",
+              "id": "METRO01"
+            },
+            "receiver": {
+              "entityCode": "40",
+              "name": "ACME HEALTH PLAN",
+              "idQualifier": "46",
+              "id": "ACME01"
+            },
+            "billingProvider": {
+              "entityCode": "85",
+              "name": "METRO CLINIC LLC",
+              "idQualifier": "XX",
+              "id": "1234567893",
+              "address": {
+                "line1": "100 MEDICAL PLAZA",
+                "city": "CHARLOTTE",
+                "state": "NC",
+                "postalCode": "28202"
+              }
+            }
+          }
+        }
+      ],
+      "transactionCountDeclared": 1,
+      "trailerControlNumber": "201",
+      "gsSegmentIndex": 1,
+      "geSegmentIndex": 26
+    }
+  ],
+  "groupCountDeclared": 1,
+  "trailerControlNumber": "000000201",
+  "hasIsa": true,
+  "hasIea": true,
+  "segments": [
+    {
+      "id": "ISA",
+      "elements": [
+        "00",
+        "          ",
+        "00",
+        "          ",
+        "ZZ",
+        "METROCLINIC    ",
+        "ZZ",
+        "ACMEPAYER      ",
+        "261215",
+        "0915",
+        "^",
+        "00501",
+        "000000201",
+        "0",
+        "P",
+        ":"
+      ],
+      "index": 0,
+      "raw": "ISA*00*          *00*          *ZZ*METROCLINIC    *ZZ*ACMEPAYER      *261215*0915*^*00501*000000201*0*P*:"
+    },
+    {
+      "id": "GS",
+      "elements": [
+        "HC",
+        "METROCLINIC",
+        "ACMEPAYER",
+        "20261215",
+        "0915",
+        "201",
+        "X",
+        "005010X222A1"
+      ],
+      "index": 1,
+      "raw": "GS*HC*METROCLINIC*ACMEPAYER*20261215*0915*201*X*005010X222A1"
+    },
+    {
+      "id": "ST",
+      "elements": [
+        "837",
+        "0001",
+        "005010X222A1"
+      ],
+      "index": 2,
+      "raw": "ST*837*0001*005010X222A1"
+    },
+    {
+      "id": "BHT",
+      "elements": [
+        "0019",
+        "00",
+        "CLMREF001",
+        "20261215",
+        "0915",
+        "CH"
+      ],
+      "index": 3,
+      "raw": "BHT*0019*00*CLMREF001*20261215*0915*CH"
+    },
+    {
+      "id": "NM1",
+      "elements": [
+        "41",
+        "2",
+        "METRO CLINIC LLC",
+        "",
+        "",
+        "",
+        "",
+        "46",
+        "METRO01"
+      ],
+      "index": 4,
+      "raw": "NM1*41*2*METRO CLINIC LLC*****46*METRO01"
+    },
+    {
+      "id": "NM1",
+      "elements": [
+        "40",
+        "2",
+        "ACME HEALTH PLAN",
+        "",
+        "",
+        "",
+        "",
+        "46",
+        "ACME01"
+      ],
+      "index": 5,
+      "raw": "NM1*40*2*ACME HEALTH PLAN*****46*ACME01"
+    },
+    {
+      "id": "HL",
+      "elements": [
+        "1",
+        "",
+        "20",
+        "1"
+      ],
+      "index": 6,
+      "raw": "HL*1**20*1"
+    },
+    {
+      "id": "NM1",
+      "elements": [
+        "85",
+        "2",
+        "METRO CLINIC LLC",
+        "",
+        "",
+        "",
+        "",
+        "XX",
+        "1234567893"
+      ],
+      "index": 7,
+      "raw": "NM1*85*2*METRO CLINIC LLC*****XX*1234567893"
+    },
+    {
+      "id": "N3",
+      "elements": [
+        "100 MEDICAL PLAZA"
+      ],
+      "index": 8,
+      "raw": "N3*100 MEDICAL PLAZA"
+    },
+    {
+      "id": "N4",
+      "elements": [
+        "CHARLOTTE",
+        "NC",
+        "28202"
+      ],
+      "index": 9,
+      "raw": "N4*CHARLOTTE*NC*28202"
+    },
+    {
+      "id": "HL",
+      "elements": [
+        "2",
+        "1",
+        "22",
+        "0"
+      ],
+      "index": 10,
+      "raw": "HL*2*1*22*0"
+    },
+    {
+      "id": "NM1",
+      "elements": [
+        "IL",
+        "1",
+        "DOE",
+        "JANE",
+        "M",
+        "",
+        "",
+        "MI",
+        "MEM123456789"
+      ],
+      "index": 11,
+      "raw": "NM1*IL*1*DOE*JANE*M***MI*MEM123456789"
+    },
+    {
+      "id": "N3",
+      "elements": [
+        "742 EVERGREEN TERRACE",
+        "APT 4B"
+      ],
+      "index": 12,
+      "raw": "N3*742 EVERGREEN TERRACE*APT 4B"
+    },
+    {
+      "id": "N4",
+      "elements": [
+        "SPRINGFIELD",
+        "NC",
+        "03612"
+      ],
+      "index": 13,
+      "raw": "N4*SPRINGFIELD*NC*03612"
+    },
+    {
+      "id": "DMG",
+      "elements": [
+        "D8",
+        "19850412",
+        "F"
+      ],
+      "index": 14,
+      "raw": "DMG*D8*19850412*F"
+    },
+    {
+      "id": "REF",
+      "elements": [
+        "SY",
+        "987654321"
+      ],
+      "index": 15,
+      "raw": "REF*SY*987654321"
+    },
+    {
+      "id": "PER",
+      "elements": [
+        "IC",
+        "JANE DOE",
+        "TE",
+        "5551234567",
+        "EM",
+        "jane.doe@example.com"
+      ],
+      "index": 16,
+      "raw": "PER*IC*JANE DOE*TE*5551234567*EM*jane.doe@example.com"
+    },
+    {
+      "id": "CLM",
+      "elements": [
+        "ACCT-99881",
+        "500.00",
+        "",
+        "",
+        "11:B:1",
+        "Y",
+        "A",
+        "Y",
+        "Y"
+      ],
+      "index": 17,
+      "raw": "CLM*ACCT-99881*500.00***11:B:1*Y*A*Y*Y"
+    },
+    {
+      "id": "HI",
+      "elements": [
+        "ABK:I10",
+        "ABF:E119"
+      ],
+      "index": 18,
+      "raw": "HI*ABK:I10*ABF:E119"
+    },
+    {
+      "id": "LX",
+      "elements": [
+        "1"
+      ],
+      "index": 19,
+      "raw": "LX*1"
+    },
+    {
+      "id": "SV1",
+      "elements": [
+        "HC:99214",
+        "300.00",
+        "UN",
+        "1",
+        "",
+        "",
+        "1"
+      ],
+      "index": 20,
+      "raw": "SV1*HC:99214*300.00*UN*1***1"
+    },
+    {
+      "id": "DTP",
+      "elements": [
+        "472",
+        "D8",
+        "20261201"
+      ],
+      "index": 21,
+      "raw": "DTP*472*D8*20261201"
+    },
+    {
+      "id": "LX",
+      "elements": [
+        "2"
+      ],
+      "index": 22,
+      "raw": "LX*2"
+    },
+    {
+      "id": "SV1",
+      "elements": [
+        "HC:93000",
+        "200.00",
+        "UN",
+        "1",
+        "",
+        "",
+        "1:2"
+      ],
+      "index": 23,
+      "raw": "SV1*HC:93000*200.00*UN*1***1:2"
+    },
+    {
+      "id": "DTP",
+      "elements": [
+        "472",
+        "D8",
+        "20261201"
+      ],
+      "index": 24,
+      "raw": "DTP*472*D8*20261201"
+    },
+    {
+      "id": "SE",
+      "elements": [
+        "24",
+        "0001"
+      ],
+      "index": 25,
+      "raw": "SE*24*0001"
+    },
+    {
+      "id": "GE",
+      "elements": [
+        "1",
+        "201"
+      ],
+      "index": 26,
+      "raw": "GE*1*201"
+    },
+    {
+      "id": "IEA",
+      "elements": [
+        "1",
+        "000000201"
+      ],
+      "index": 27,
+      "raw": "IEA*1*000000201"
+    }
+  ]
+}

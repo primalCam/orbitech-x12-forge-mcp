@@ -1,0 +1,544 @@
+{
+  "delimiters": {
+    "element": "*",
+    "component": ":",
+    "repetition": "^",
+    "segment": "~",
+    "lineEnding": "\n"
+  },
+  "isaRawLength": 106,
+  "isaElementCount": 16,
+  "senderQualifier": "ZZ",
+  "senderId": "ACMEPAYER",
+  "receiverQualifier": "ZZ",
+  "receiverId": "METROCLINIC",
+  "date": "261220",
+  "time": "0830",
+  "version": "00501",
+  "controlNumber": "000000101",
+  "usageIndicator": "P",
+  "functionalGroups": [
+    {
+      "functionalIdCode": "HP",
+      "senderCode": "ACMEPAYER",
+      "receiverCode": "METROCLINIC",
+      "date": "20261220",
+      "time": "0830",
+      "controlNumber": "101",
+      "responsibleAgency": "X",
+      "version": "005010X221A1",
+      "transactions": [
+        {
+          "transactionSetId": "835",
+          "controlNumber": "0001",
+          "implementationConvention": "005010X221A1",
+          "segments": [
+            {
+              "id": "ST",
+              "elements": [
+                "835",
+                "0001",
+                "005010X221A1"
+              ],
+              "index": 2,
+              "raw": "ST*835*0001*005010X221A1"
+            },
+            {
+              "id": "BPR",
+              "elements": [
+                "I",
+                "225.00",
+                "C",
+                "ACH",
+                "CCP",
+                "01",
+                "011000015",
+                "DA",
+                "123456789",
+                "1512345678",
+                "",
+                "01",
+                "021000021",
+                "DA",
+                "987654321",
+                "20261220"
+              ],
+              "index": 3,
+              "raw": "BPR*I*225.00*C*ACH*CCP*01*011000015*DA*123456789*1512345678**01*021000021*DA*987654321*20261220"
+            },
+            {
+              "id": "TRN",
+              "elements": [
+                "1",
+                "TRACE835001",
+                "1512345678"
+              ],
+              "index": 4,
+              "raw": "TRN*1*TRACE835001*1512345678"
+            },
+            {
+              "id": "N1",
+              "elements": [
+                "PR",
+                "ACME HEALTH PLAN",
+                "XV",
+                "12345"
+              ],
+              "index": 5,
+              "raw": "N1*PR*ACME HEALTH PLAN*XV*12345"
+            },
+            {
+              "id": "N1",
+              "elements": [
+                "PE",
+                "METRO CLINIC LLC",
+                "XX",
+                "1234567893"
+              ],
+              "index": 6,
+              "raw": "N1*PE*METRO CLINIC LLC*XX*1234567893"
+            },
+            {
+              "id": "CLP",
+              "elements": [
+                "ACCT-99881",
+                "1",
+                "500.00",
+                "250.00",
+                "50.00",
+                "CI",
+                "PYRCLM001"
+              ],
+              "index": 7,
+              "raw": "CLP*ACCT-99881*1*500.00*250.00*50.00*CI*PYRCLM001"
+            },
+            {
+              "id": "NM1",
+              "elements": [
+                "QC",
+                "1",
+                "DOE",
+                "JANE",
+                "M",
+                "",
+                "",
+                "MI",
+                "MEM123456789"
+              ],
+              "index": 8,
+              "raw": "NM1*QC*1*DOE*JANE*M***MI*MEM123456789"
+            },
+            {
+              "id": "SVC",
+              "elements": [
+                "HC:99214",
+                "500.00",
+                "250.00",
+                "",
+                "1"
+              ],
+              "index": 9,
+              "raw": "SVC*HC:99214*500.00*250.00**1"
+            },
+            {
+              "id": "DTM",
+              "elements": [
+                "472",
+                "20261201"
+              ],
+              "index": 10,
+              "raw": "DTM*472*20261201"
+            },
+            {
+              "id": "CAS",
+              "elements": [
+                "CO",
+                "45",
+                "200.00"
+              ],
+              "index": 11,
+              "raw": "CAS*CO*45*200.00"
+            },
+            {
+              "id": "CAS",
+              "elements": [
+                "PR",
+                "1",
+                "50.00"
+              ],
+              "index": 12,
+              "raw": "CAS*PR*1*50.00"
+            },
+            {
+              "id": "LQ",
+              "elements": [
+                "HE",
+                "N130"
+              ],
+              "index": 13,
+              "raw": "LQ*HE*N130"
+            },
+            {
+              "id": "PLB",
+              "elements": [
+                "1234567893",
+                "20261231",
+                "WO:ADJ01",
+                "25.00"
+              ],
+              "index": 14,
+              "raw": "PLB*1234567893*20261231*WO:ADJ01*25.00"
+            },
+            {
+              "id": "SE",
+              "elements": [
+                "14",
+                "0001"
+              ],
+              "index": 15,
+              "raw": "SE*14*0001"
+            }
+          ],
+          "segmentCountDeclared": 14,
+          "segmentCountActual": 14,
+          "trailerControlNumber": "0001",
+          "parsed": {
+            "transactionType": "835",
+            "bpr": {
+              "transactionHandlingCode": "I",
+              "totalPaymentAmount": 225,
+              "creditDebitFlag": "C",
+              "paymentMethodCode": "ACH",
+              "paymentFormatCode": "CCP",
+              "paymentDate": "20261220"
+            },
+            "claims": [
+              {
+                "claimId": "ACCT-99881",
+                "statusCode": "1",
+                "statusDescription": "Processed as Primary",
+                "billedAmount": 500,
+                "paidAmount": 250,
+                "patientResponsibility": 50,
+                "claimFilingIndicator": "CI",
+                "payerClaimControlNumber": "PYRCLM001",
+                "adjustments": [],
+                "serviceLines": [
+                  {
+                    "procedureQualifier": "HC",
+                    "procedureCode": "99214",
+                    "modifiers": [],
+                    "billedAmount": 500,
+                    "paidAmount": 250,
+                    "units": 1,
+                    "adjustments": [
+                      {
+                        "groupCode": "CO",
+                        "groupDescription": "Contractual Obligations",
+                        "reasonCode": "45",
+                        "reasonDescription": "Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement",
+                        "amount": 200
+                      },
+                      {
+                        "groupCode": "PR",
+                        "groupDescription": "Patient Responsibility",
+                        "reasonCode": "1",
+                        "reasonDescription": "Deductible Amount",
+                        "amount": 50
+                      }
+                    ],
+                    "remarkCodes": [
+                      {
+                        "code": "N130",
+                        "description": "Consult plan benefit documents/guidelines for information about restrictions for this service"
+                      }
+                    ],
+                    "serviceDate": "20261201"
+                  }
+                ],
+                "dates": [],
+                "patient": {
+                  "entityCode": "QC",
+                  "name": "JANE M DOE",
+                  "firstName": "JANE",
+                  "middleName": "M",
+                  "idQualifier": "MI",
+                  "id": "MEM123456789"
+                }
+              }
+            ],
+            "providerAdjustments": [
+              {
+                "providerId": "1234567893",
+                "fiscalPeriodDate": "20261231",
+                "adjustments": [
+                  {
+                    "reasonCode": "WO",
+                    "referenceId": "ADJ01",
+                    "amount": 25
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "totalBilled": 500,
+              "totalPaid": 250,
+              "totalPatientResponsibility": 50,
+              "totalClaimAdjustments": 0,
+              "totalServiceAdjustments": 250,
+              "totalPlb": 25
+            },
+            "trn": {
+              "traceTypeCode": "1",
+              "traceNumber": "TRACE835001",
+              "originatingCompanyId": "1512345678"
+            },
+            "payer": {
+              "entityCode": "PR",
+              "name": "ACME HEALTH PLAN",
+              "idQualifier": "XV",
+              "id": "12345"
+            },
+            "payee": {
+              "entityCode": "PE",
+              "name": "METRO CLINIC LLC",
+              "idQualifier": "XX",
+              "id": "1234567893"
+            }
+          }
+        }
+      ],
+      "transactionCountDeclared": 1,
+      "trailerControlNumber": "101",
+      "gsSegmentIndex": 1,
+      "geSegmentIndex": 16
+    }
+  ],
+  "groupCountDeclared": 1,
+  "trailerControlNumber": "000000101",
+  "hasIsa": true,
+  "hasIea": true,
+  "segments": [
+    {
+      "id": "ISA",
+      "elements": [
+        "00",
+        "          ",
+        "00",
+        "          ",
+        "ZZ",
+        "ACMEPAYER      ",
+        "ZZ",
+        "METROCLINIC    ",
+        "261220",
+        "0830",
+        "^",
+        "00501",
+        "000000101",
+        "0",
+        "P",
+        ":"
+      ],
+      "index": 0,
+      "raw": "ISA*00*          *00*          *ZZ*ACMEPAYER      *ZZ*METROCLINIC    *261220*0830*^*00501*000000101*0*P*:"
+    },
+    {
+      "id": "GS",
+      "elements": [
+        "HP",
+        "ACMEPAYER",
+        "METROCLINIC",
+        "20261220",
+        "0830",
+        "101",
+        "X",
+        "005010X221A1"
+      ],
+      "index": 1,
+      "raw": "GS*HP*ACMEPAYER*METROCLINIC*20261220*0830*101*X*005010X221A1"
+    },
+    {
+      "id": "ST",
+      "elements": [
+        "835",
+        "0001",
+        "005010X221A1"
+      ],
+      "index": 2,
+      "raw": "ST*835*0001*005010X221A1"
+    },
+    {
+      "id": "BPR",
+      "elements": [
+        "I",
+        "225.00",
+        "C",
+        "ACH",
+        "CCP",
+        "01",
+        "011000015",
+        "DA",
+        "123456789",
+        "1512345678",
+        "",
+        "01",
+        "021000021",
+        "DA",
+        "987654321",
+        "20261220"
+      ],
+      "index": 3,
+      "raw": "BPR*I*225.00*C*ACH*CCP*01*011000015*DA*123456789*1512345678**01*021000021*DA*987654321*20261220"
+    },
+    {
+      "id": "TRN",
+      "elements": [
+        "1",
+        "TRACE835001",
+        "1512345678"
+      ],
+      "index": 4,
+      "raw": "TRN*1*TRACE835001*1512345678"
+    },
+    {
+      "id": "N1",
+      "elements": [
+        "PR",
+        "ACME HEALTH PLAN",
+        "XV",
+        "12345"
+      ],
+      "index": 5,
+      "raw": "N1*PR*ACME HEALTH PLAN*XV*12345"
+    },
+    {
+      "id": "N1",
+      "elements": [
+        "PE",
+        "METRO CLINIC LLC",
+        "XX",
+        "1234567893"
+      ],
+      "index": 6,
+      "raw": "N1*PE*METRO CLINIC LLC*XX*1234567893"
+    },
+    {
+      "id": "CLP",
+      "elements": [
+        "ACCT-99881",
+        "1",
+        "500.00",
+        "250.00",
+        "50.00",
+        "CI",
+        "PYRCLM001"
+      ],
+      "index": 7,
+      "raw": "CLP*ACCT-99881*1*500.00*250.00*50.00*CI*PYRCLM001"
+    },
+    {
+      "id": "NM1",
+      "elements": [
+        "QC",
+        "1",
+        "DOE",
+        "JANE",
+        "M",
+        "",
+        "",
+        "MI",
+        "MEM123456789"
+      ],
+      "index": 8,
+      "raw": "NM1*QC*1*DOE*JANE*M***MI*MEM123456789"
+    },
+    {
+      "id": "SVC",
+      "elements": [
+        "HC:99214",
+        "500.00",
+        "250.00",
+        "",
+        "1"
+      ],
+      "index": 9,
+      "raw": "SVC*HC:99214*500.00*250.00**1"
+    },
+    {
+      "id": "DTM",
+      "elements": [
+        "472",
+        "20261201"
+      ],
+      "index": 10,
+      "raw": "DTM*472*20261201"
+    },
+    {
+      "id": "CAS",
+      "elements": [
+        "CO",
+        "45",
+        "200.00"
+      ],
+      "index": 11,
+      "raw": "CAS*CO*45*200.00"
+    },
+    {
+      "id": "CAS",
+      "elements": [
+        "PR",
+        "1",
+        "50.00"
+      ],
+      "index": 12,
+      "raw": "CAS*PR*1*50.00"
+    },
+    {
+      "id": "LQ",
+      "elements": [
+        "HE",
+        "N130"
+      ],
+      "index": 13,
+      "raw": "LQ*HE*N130"
+    },
+    {
+      "id": "PLB",
+      "elements": [
+        "1234567893",
+        "20261231",
+        "WO:ADJ01",
+        "25.00"
+      ],
+      "index": 14,
+      "raw": "PLB*1234567893*20261231*WO:ADJ01*25.00"
+    },
+    {
+      "id": "SE",
+      "elements": [
+        "14",
+        "0001"
+      ],
+      "index": 15,
+      "raw": "SE*14*0001"
+    },
+    {
+      "id": "GE",
+      "elements": [
+        "1",
+        "101"
+      ],
+      "index": 16,
+      "raw": "GE*1*101"
+    },
+    {
+      "id": "IEA",
+      "elements": [
+        "1",
+        "000000101"
+      ],
+      "index": 17,
+      "raw": "IEA*1*000000101"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "A",
+  "statusDescription": "Accepted",
+  "edi": "ISA*00*          *00*          *ZZ*ACMEPAYER      *ZZ*METROCLINIC    *261220*1400*^*00501*000000999*0*P*:~\nGS*FA*ACMEPAYER*METROCLINIC*20261220*1400*999*X*005010X231A1~\nST*999*0001*005010X231A1~\nAK1*HC*201*005010X222A1~\nAK2*837*0001*005010X222A1~\nIK5*A~\nAK9*A*1*1*1~\nSE*6*0001~\nGE*1*999~\nIEA*1*000000999~",
+  "functionalGroupsAcknowledged": 1,
+  "transactionsIncluded": 1,
+  "transactionsReceived": 1,
+  "transactionsAccepted": 1,
+  "errorCount": 0
+}

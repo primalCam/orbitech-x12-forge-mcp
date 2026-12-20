@@ -1,0 +1,70 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.orbitechllc/x12-forge",
+  "title": "Orbitech X12Forge — ANSI X12 EDI & HIPAA Safe-Harbor De-ID MCP Server",
+  "description": "Deterministic Healthcare & 3PL ANSI X12 parser, SNIP 1-4 validator, 999 ack & HIPAA de-ID MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://api.orbitechllc.com/x12-forge",
+  "vendor": {
+    "name": "Orbitech LLC",
+    "url": "https://orbitechllc.com",
+    "legalUrl": "https://legal.orbitechllc.com",
+    "address": "1250 Western Blvd, Ste L2 #423, Jacksonville, NC 28546"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.orbitechllc.com/mcp/x12-forge",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Paid Orbitech API key: Bearer orb_live_...",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "model": "paid-prepaid-or-metered",
+    "currency": "USD",
+    "packs": [
+      {
+        "name": "Starter",
+        "price_usd": 29,
+        "calls": 1000,
+        "url": "https://api.orbitechllc.com/buy/x12-forge/starter"
+      },
+      {
+        "name": "Pro",
+        "price_usd": 99,
+        "calls": 5000,
+        "url": "https://api.orbitechllc.com/buy/x12-forge/pro"
+      },
+      {
+        "name": "Scale",
+        "price_usd": 299,
+        "calls": 20000,
+        "url": "https://api.orbitechllc.com/buy/x12-forge/scale"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "x12_parse",
+      "description": "Parse any Healthcare (835 ERA, 837P/837I Claims, 270/271 Eligibility, 834 Enrollment) or Supply-Chain/3PL (850 PO, 856 ASN, 810 Invoice, 204/214 Freight) ANSI X12 EDI interchange into canonical structured JSON with ISA/GS/ST envelope metadata."
+    },
+    {
+      "name": "x12_validate",
+      "description": "Run deterministic SNIP Levels 1-4 validation on an ANSI X12 EDI payload: ISA/GS/ST structural integrity, SE/GE/IEA control counts, CMS NPI Luhn-10 check, CARC/RARC code sets, and financial claim/line balancing."
+    },
+    {
+      "name": "x12_generate_999",
+      "description": "Generate a compliant ANSI X12 999 (005010X231A1) Implementation Acknowledgment with exact IK3 segment and IK4 element error pointers for any inbound X12 interchange."
+    },
+    {
+      "name": "x12_deidentify",
+      "description": "Scrub all 18 HIPAA Safe-Harbor PHI identifiers (names, DOBs, SSNs, MRNs, addresses, ZIP3 rules, phone/email, subscriber IDs) from ANSI X12 EDI while preserving valid X12 structure and optional deterministic HMAC-SHA256 cross-file join keys."
+    }
+  ]
+}

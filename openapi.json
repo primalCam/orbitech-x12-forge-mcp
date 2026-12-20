@@ -1,0 +1,281 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Orbitech X12Forge — ANSI X12 EDI & HIPAA Safe-Harbor De-ID API",
+    "version": "1.0.0",
+    "description": "Deterministic Healthcare (835 ERA, 837P/837I Claims, 270/271 Eligibility, 834 Enrollment) & Supply-Chain/3PL (850 PO, 856 ASN, 810 Invoice, 204/214 Freight) ANSI X12 EDI Parser, SNIP Levels 1-4 Validator, 999 Implementation Acknowledgment Generator, and HIPAA Safe-Harbor 18-Identifier PHI Scrubber.",
+    "contact": {
+      "name": "Orbitech LLC",
+      "url": "https://orbitechllc.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.orbitechllc.com",
+      "description": "Production API Gateway"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Paid Orbitech API key (orb_live_...) purchased via Stripe Checkout."
+      }
+    }
+  },
+  "paths": {
+    "/v1/x12-forge/parse": {
+      "post": {
+        "operationId": "x12_parse",
+        "summary": "Parse ANSI X12 EDI interchange into canonical structured JSON",
+        "description": "Charges 1 credit. Supports Healthcare (835, 837P/I, 270/271, 834) and 3PL/Supply-Chain (850, 856, 810, 204/214). Accepts JSON { edi } or raw text/plain X12.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "edi"
+                ],
+                "properties": {
+                  "edi": {
+                    "type": "string",
+                    "description": "Raw ANSI X12 EDI interchange starting with ISA."
+                  }
+                }
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Canonical parsed interchange, functional groups, and transaction sets."
+          },
+          "402": {
+            "description": "Payment Required — valid paid API key with credits needed."
+          }
+        }
+      }
+    },
+    "/v1/x12-forge/validate": {
+      "post": {
+        "operationId": "x12_validate",
+        "summary": "Run deterministic SNIP Levels 1-4 validation on ANSI X12 EDI",
+        "description": "Charges 1 credit. Validates ISA/GS/ST structural integrity, SE/GE/IEA control counts, CMS NPI Luhn-10, CARC/RARC code sets, and claim/line balancing.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "edi"
+                ],
+                "properties": {
+                  "edi": {
+                    "type": "string",
+                    "description": "Raw ANSI X12 EDI interchange."
+                  }
+                }
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SNIP 1-4 validation report with compliance score, errors, warnings, and balancing summary."
+          },
+          "402": {
+            "description": "Payment Required."
+          }
+        }
+      }
+    },
+    "/v1/x12-forge/generate-999": {
+      "post": {
+        "operationId": "x12_generate_999",
+        "summary": "Generate compliant ANSI X12 999 (005010X231A1) Implementation Acknowledgment",
+        "description": "Charges 1 credit. Produces an outbound 999 EDI interchange with exact IK3 segment and IK4 element error pointers.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "edi"
+                ],
+                "properties": {
+                  "edi": {
+                    "type": "string",
+                    "description": "Raw inbound ANSI X12 EDI interchange."
+                  },
+                  "sender_id": {
+                    "type": "string"
+                  },
+                  "receiver_id": {
+                    "type": "string"
+                  },
+                  "interchange_control_number": {
+                    "type": "string"
+                  },
+                  "group_control_number": {
+                    "type": "string"
+                  },
+                  "transaction_control_number": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compliant ANSI X12 999 acknowledgment EDI and summary counts."
+          },
+          "402": {
+            "description": "Payment Required."
+          }
+        }
+      }
+    },
+    "/v1/x12-forge/deidentify": {
+      "post": {
+        "operationId": "x12_deidentify",
+        "summary": "Scrub all 18 HIPAA Safe-Harbor PHI identifiers from ANSI X12 EDI",
+        "description": "Charges 1 credit. De-identifies patient/subscriber PHI while preserving valid X12 structure and optional deterministic HMAC-SHA256 cross-file join keys.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "edi"
+                ],
+                "properties": {
+                  "edi": {
+                    "type": "string",
+                    "description": "Raw ANSI X12 EDI interchange."
+                  },
+                  "date_mode": {
+                    "type": "string",
+                    "enum": [
+                      "year_only",
+                      "redact"
+                    ],
+                    "default": "year_only"
+                  },
+                  "salt": {
+                    "type": "string",
+                    "description": "Optional secret salt for deterministic HMAC-SHA256 join keys."
+                  },
+                  "preserve_zip3": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "De-identified X12 EDI, counts by PHI category, and replacement sample."
+          },
+          "402": {
+            "description": "Payment Required."
+          }
+        }
+      }
+    },
+    "/v1/billing/checkout": {
+      "post": {
+        "operationId": "createCheckout",
+        "summary": "Create a Stripe Checkout link for prepaid Orbitech API credits",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product": {
+                    "type": "string",
+                    "enum": [
+                      "x12-forge",
+                      "clear-screen",
+                      "rail-parse",
+                      "invoice-verify"
+                    ]
+                  },
+                  "pack": {
+                    "type": "string",
+                    "enum": [
+                      "starter",
+                      "pro",
+                      "growth",
+                      "scale"
+                    ]
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stripe Checkout URL and session metadata."
+          }
+        }
+      }
+    },
+    "/v1/billing/balance": {
+      "get": {
+        "operationId": "getBalance",
+        "summary": "Check remaining prepaid credits and recent usage ledger for your universal Orbitech API key",
+        "responses": {
+          "200": {
+            "description": "Key credit balance and recent usage."
+          },
+          "402": {
+            "description": "Invalid or missing API key."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "scrubbed_edi": "ISA*00*          *00*          *ZZ*ACMEPAYER      *ZZ*METROCLINIC    *261220*0830*^*00501*000000101*0*P*:~\nGS*HP*ACMEPAYER*METROCLINIC*20261220*0830*101*X*005010X221A1~\nST*835*0001*005010X221A1~\nBPR*I*225.00*C*ACH*CCP*01*011000015*DA*123456789*1512345678**01*021000021*DA*987654321*20261220~\nTRN*1*TRACE835001*1512345678~\nN1*PR*ACME HEALTH PLAN*XV*12345~\nN1*PE*METRO CLINIC LLC*XX*1234567893~\nCLP*PHI_A3FB3E71BABC*1*500.00*250.00*50.00*CI*PYRCLM001~\nNM1*QC*1*PHI_F021C3AB155B*PHI_01165B9EE6C2****MI*PHI_8426866E9BF8~\nSVC*HC:99214*500.00*250.00**1~\nDTM*472*20260101~\nCAS*CO*45*200.00~\nCAS*PR*1*50.00~\nLQ*HE*N130~\nPLB*1234567893*20261231*WO:ADJ01*25.00~\nSE*14*0001~\nGE*1*101~\nIEA*1*000000101~",
+  "identifiers_scrubbed": 6,
+  "categories_scrubbed": {
+    "account_number": 1,
+    "name": 3,
+    "member_id": 1,
+    "date": 1
+  },
+  "join_key_mode": "hmac_sha256",
+  "segments_preserved": 18,
+  "valid_x12_structure": true,
+  "replacements_sample": [
+    {
+      "segment_index": 7,
+      "segment_id": "CLP",
+      "element_position": 1,
+      "category": "account_number",
+      "original_preview": "A***1",
+      "replacement": "PHI_A3FB3E71BABC"
+    },
+    {
+      "segment_index": 8,
+      "segment_id": "NM1",
+      "element_position": 3,
+      "category": "name",
+      "original_preview": "D***E",
+      "replacement": "PHI_F021C3AB155B"
+    },
+    {
+      "segment_index": 8,
+      "segment_id": "NM1",
+      "element_position": 4,
+      "category": "name",
+      "original_preview": "J***E",
+      "replacement": "PHI_01165B9EE6C2"
+    },
+    {
+      "segment_index": 8,
+      "segment_id": "NM1",
+      "element_position": 5,
+      "category": "name",
+      "original_preview": "**",
+      "replacement": ""
+    },
+    {
+      "segment_index": 8,
+      "segment_id": "NM1",
+      "element_position": 9,
+      "category": "member_id",
+      "original_preview": "M***9",
+      "replacement": "PHI_8426866E9BF8"
+    },
+    {
+      "segment_index": 10,
+      "segment_id": "DTM",
+      "element_position": 2,
+      "category": "date",
+      "original_preview": "2***1",
+      "replacement": "20260101"
+    }
+  ]
+}

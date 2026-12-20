@@ -1,0 +1,38 @@
+{
+  "valid": false,
+  "transaction_sets_detected": [
+    "837P"
+  ],
+  "snip_level_passed": 3,
+  "compliance_score": 85,
+  "errors": [
+    {
+      "rule_id": "SNIP4-NPI-LUHN",
+      "snip_level": 4,
+      "severity": "error",
+      "segment_index": 7,
+      "segment_id": "NM1",
+      "element_position": 9,
+      "transaction_set_id": "837",
+      "transaction_control_number": "0001",
+      "group_control_number": "201",
+      "segment_position_in_st": 6,
+      "message": "Invalid CMS NPI \"1234567890\" in NM109 (failed 80840-prefixed Luhn-10 check).",
+      "expected": "Valid 10-digit CMS NPI",
+      "actual": "1234567890"
+    }
+  ],
+  "warnings": [],
+  "balancing_summary": [
+    {
+      "transaction_set_id": "837P",
+      "control_number": "0001",
+      "rule_id": "SNIP3-837-CLM-BALANCE",
+      "balanced": true,
+      "expected": 500,
+      "actual": 500,
+      "variance": 0,
+      "description": "837P Claim ACCT-99881: sum(service lines=500) vs CLM02 (500)"
+    }
+  ]
+}

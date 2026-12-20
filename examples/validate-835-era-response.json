@@ -1,0 +1,32 @@
+{
+  "valid": true,
+  "transaction_sets_detected": [
+    "835"
+  ],
+  "snip_level_passed": 4,
+  "compliance_score": 100,
+  "errors": [],
+  "warnings": [],
+  "balancing_summary": [
+    {
+      "transaction_set_id": "835",
+      "control_number": "0001",
+      "rule_id": "SNIP3-835-CLAIM-BALANCE",
+      "balanced": true,
+      "expected": 300,
+      "actual": 300,
+      "variance": 0,
+      "description": "835 Claim ACCT-99881: CLP03 (500) - CAS (200 non-PR / 250 total) vs CLP04+CLP05 (300)"
+    },
+    {
+      "transaction_set_id": "835",
+      "control_number": "0001",
+      "rule_id": "SNIP3-835-BPR-BALANCE",
+      "balanced": true,
+      "expected": 225,
+      "actual": 225,
+      "variance": 0,
+      "description": "835 Payment Total: sum(CLP04=250) - sum(PLB=25) vs BPR02 (225)"
+    }
+  ]
+}
