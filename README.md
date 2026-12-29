@@ -1,6 +1,6 @@
-# X12Forge MCP Server & API — ANSI X12 EDI Parser, SNIP 1–4 Validator, 999 Acknowledgment Generator & HIPAA Safe-Harbor PHI De-identification
+# X12Forge MCP Server & API — ANSI X12 EDI Parser, SNIP 1–4 Validator, 999 Acknowledgment Generator & Identifier Scrubber
 
-**Parse, validate, acknowledge and de-identify Healthcare (835 ERA, 837P/837I claims, 270/271 eligibility, 834 enrollment) and Supply-Chain / 3PL (850 purchase order, 856 ASN, 810 invoice, 204/214 freight) ANSI X12 EDI — deterministically, with no LLM in the loop. Remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and REST API by [Orbitech LLC](https://orbitechllc.com).**
+**Parse, validate and acknowledge Healthcare (835 ERA, 837P/837I claims, 270/271 eligibility, 834 enrollment) and Supply-Chain / 3PL (850 purchase order, 856 ASN, 810 invoice, 204/214 freight) ANSI X12 EDI — deterministically, with no LLM in the loop. X12Forge scrubs identifier fields modeled on the HIPAA Safe Harbor list; not for real patient data; no business associate agreement. Remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and REST API by Orbitech LLC.**
 
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6E56CF)](https://api.orbitechllc.com/mcp/x12-forge)
 [![Registry](https://img.shields.io/badge/MCP%20Registry-com.orbitechllc%2Fx12--forge-0A7EA4)](https://api.orbitechllc.com/.well-known/mcp/x12-forge.json)
@@ -13,7 +13,7 @@
 | 🔌 MCP endpoint (Streamable HTTP) | `https://api.orbitechllc.com/mcp/x12-forge` |
 | 📄 OpenAPI 3.1 | https://api.orbitechllc.com/v1/x12-forge/openapi.json |
 | 🗂️ MCP `server.json` | https://api.orbitechllc.com/.well-known/mcp/x12-forge.json |
-| 🏢 Vendor | Orbitech LLC · https://orbitechllc.com |
+| 🏢 Vendor | Orbitech LLC · https://api.orbitechllc.com |
 
 ## Why X12Forge
 
@@ -22,9 +22,9 @@ ANSI X12 EDI still moves most US healthcare claims, remittances, eligibility che
 - **Understand any interchange.** Auto-detects element, component, repetition and segment delimiters from the ISA header and returns canonical JSON with full ISA/GS/ST envelope metadata, raw segments, and typed business objects (claims, service lines, adjustments, benefits, line items).
 - **Pre-flight with SNIP Levels 1–4.** Structural integrity, syntactic requirements, balancing (claim vs. service lines, BPR payment totals vs. CLP/PLB, CTT line counts, SE/GE/IEA control counts) and situational / code-set rules including the CMS NPI 80840-prefixed Luhn-10 check and CARC/RARC reason and remark code descriptions.
 - **Answer with a 999.** Generates a compliant ANSI X12 999 (005010X231A1) Implementation Acknowledgment with `Accepted` (A), `Accepted with Errors` (E) or `Rejected` (R) status and exact `IK3` segment / `IK4` element error pointers.
-- **De-identify for analytics.** Scrubs HIPAA Safe-Harbor PHI identifiers (names, member/subscriber IDs, SSNs, account numbers, street addresses, cities, ZIP codes, dates of birth, service dates, phones, emails) while preserving financial amounts, CPT/HCPCS/ICD-10 codes, CARC/RARC codes, payer/provider identifiers and valid X12 structure. With a secret `salt`, identifiers become deterministic `PHI_<12HEX>` HMAC-SHA256 tokens, so de-identified 837 claims and 835 remittances can still be joined across files without exposing PHI.
+- **Scrub identifiers.** X12Forge scrubs identifier fields modeled on the HIPAA Safe Harbor list; not for real patient data; no business associate agreement. The targeted fields include names, member/subscriber IDs, SSNs, account numbers, street addresses, cities, ZIP codes, dates of birth, service dates, phones and emails. The scrubber preserves financial amounts, CPT/HCPCS/ICD-10 codes, CARC/RARC codes, payer/provider identifiers and valid X12 structure. With a secret `salt`, identifiers become deterministic `PHI_<12HEX>` HMAC-SHA256 tokens, so scrubbed 837 claims and 835 remittances can still be joined across files.
 
-Runs on Cloudflare Workers with zero retention of submitted EDI.
+Runs on Cloudflare Workers. We keep a usage record per call; see the [privacy policy](https://api.orbitechllc.com/privacy) for details.
 
 ## Transaction sets supported
 
@@ -46,7 +46,7 @@ Runs on Cloudflare Workers with zero retention of submitted EDI.
 | `x12_parse` | `POST /v1/x12-forge/parse` | 1 | Parse any supported X12 interchange into canonical structured JSON with ISA/GS/ST envelope metadata. |
 | `x12_validate` | `POST /v1/x12-forge/validate` | 1 | Run deterministic SNIP Levels 1–4 validation; returns `valid`, `snip_level_passed`, `compliance_score`, errors/warnings with segment and element pointers, and a balancing summary. |
 | `x12_generate_999` | `POST /v1/x12-forge/generate-999` | 1 | Generate a compliant ANSI X12 999 (005010X231A1) Implementation Acknowledgment with IK3/IK4 error pointers. |
-| `x12_deidentify` | `POST /v1/x12-forge/deidentify` | 1 | Scrub HIPAA Safe-Harbor PHI identifiers from X12 EDI, with optional deterministic HMAC-SHA256 join keys (`salt`), `date_mode` (`year_only` / `redact`) and `preserve_zip3`. |
+| `x12_deidentify` | `POST /v1/x12-forge/deidentify` | 1 | X12Forge scrubs identifier fields modeled on the HIPAA Safe Harbor list; not for real patient data; no business associate agreement. Supports optional deterministic HMAC-SHA256 join keys (`salt`), `date_mode` (`year_only` / `redact`) and `preserve_zip3`. |
 
 ### Sample outputs
 
@@ -63,9 +63,9 @@ The files in [examples/](examples/) are **synthetic** interchanges (fictional "A
 | [examples/generate-999-accepted-response.json](examples/generate-999-accepted-response.json), [examples/999-ack-accepted.edi](examples/999-ack-accepted.edi) | 999 `A` (Accepted) for the valid 837P |
 | [examples/generate-999-rejected-response.json](examples/generate-999-rejected-response.json), [examples/999-ack-rejected.edi](examples/999-ack-rejected.edi) | 999 `R` (Rejected) with `IK3*NM1*6**8~` and `IK4*9**I10*1234567890~` |
 | [examples/deidentify-837p-claim-response.json](examples/deidentify-837p-claim-response.json), [examples/837p-claim-deidentified.edi](examples/837p-claim-deidentified.edi) | `x12_deidentify` output with HMAC-SHA256 join keys |
-| [examples/deidentify-835-era-response.json](examples/deidentify-835-era-response.json), [examples/835-era-deidentified.edi](examples/835-era-deidentified.edi) | Same salt applied to the 835 ERA — `PHI_A3FB3E71BABC` (claim `ACCT-99881`), `PHI_F021C3AB155B` / `PHI_01165B9EE6C2` (patient name) and `PHI_8426866E9BF8` (member ID) match the de-identified 837P |
+| [examples/deidentify-835-era-response.json](examples/deidentify-835-era-response.json), [examples/835-era-deidentified.edi](examples/835-era-deidentified.edi) | Same salt applied to the 835 ERA — `PHI_A3FB3E71BABC` (claim `ACCT-99881`), `PHI_F021C3AB155B` / `PHI_01165B9EE6C2` (patient name) and `PHI_8426866E9BF8` (member ID) match the scrubbed 837P |
 
-De-identification excerpt (837P subscriber loop, `salt` supplied, `date_mode: year_only`):
+Identifier scrubbing excerpt (837P subscriber loop, `salt` supplied, `date_mode: year_only`):
 
 ```text
 # before
@@ -85,7 +85,7 @@ REF*SY*PHI_B3D6596BE264~
 PER*IC*REDACTED*TE*0000000000*EM*redacted@example.invalid~
 ```
 
-ZIP `03612` becomes `00000` because ZIP3 `036` is one of the HIPAA Safe-Harbor restricted ZIP3 areas; other ZIP codes keep their first three digits plus `00` when `preserve_zip3` is true.
+ZIP `03612` becomes `00000` because ZIP3 `036` is one of the restricted ZIP3 areas on the HIPAA Safe Harbor list; other ZIP codes keep their first three digits plus `00` when `preserve_zip3` is true.
 
 ## Connect your MCP client
 
@@ -217,7 +217,7 @@ curl -s -X POST "https://api.orbitechllc.com/v1/x12-forge/generate-999" \
   -H "Content-Type: text/plain" \
   --data-binary @examples/837p-claim.edi
 
-# HIPAA Safe-Harbor de-identification with deterministic join keys
+# Scrub identifier fields with deterministic join keys (synthetic or previously de-identified input only)
 curl -s -X POST "https://api.orbitechllc.com/v1/x12-forge/deidentify" \
   -H "Authorization: Bearer orb_live_YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -291,7 +291,7 @@ Paid-only B2B infrastructure — no free tier, no subscription required. Pay onc
 | **Starter** | $29 one-time | 1,000 | $0.029 / transaction | [Buy Starter →](https://buy.stripe.com/4gM7sL6FFdTj29sdAg6Vq09) |
 | **Pro** (most popular) | $99 one-time | 5,000 | $0.0198 / transaction | [Buy Pro →](https://buy.stripe.com/28EdR9ggf3eF7tMbs86Vq0a) |
 | **Scale** (best value) | $299 one-time | 20,000 | $0.01495 / transaction | [Buy Scale →](https://buy.stripe.com/28EeVd7JJ5mN9BUdAg6Vq0b) |
-| **Enterprise metered** | $0.03 / transaction | Monthly Stripe Billing Meter | — | Contact Orbitech LLC via [orbitechllc.com](https://orbitechllc.com) |
+| **Enterprise metered** | $0.03 / transaction | Monthly Stripe Billing Meter | — | Contact Orbitech LLC via [api.orbitechllc.com](https://api.orbitechllc.com) |
 
 Each call to `x12_parse`, `x12_validate`, `x12_generate_999` or `x12_deidentify` uses 1 credit. Details and docs: **https://api.orbitechllc.com/x12-forge**
 
@@ -299,7 +299,7 @@ Each call to `x12_parse`, `x12_validate`, `x12_generate_999` or `x12_deidentify`
 
 - **Revenue-cycle and clearinghouse teams** — pre-flight 837 claims and 835 remittances before submission or posting, and catch balancing and NPI errors early.
 - **Payers, TPAs and billing platforms** — return compliant 999 acknowledgments with precise IK3/IK4 error pointers to trading partners.
-- **Health-data, analytics and AI vendors** — de-identify claims and remittance files for analytics or model development while keeping cross-file joinability via HMAC-SHA256 tokens.
+- **Health-data, analytics and AI vendors** — scrub identifier fields from synthetic or previously de-identified claims and remittance files while keeping cross-file joinability via HMAC-SHA256 tokens.
 - **3PLs, distributors and EDI integrators** — parse and validate 850/856/810/204/214 documents and convert them to JSON for modern systems.
 - **AI agents and back-office copilots** — parse, validate, acknowledge and scrub EDI as MCP tools.
 
@@ -322,7 +322,7 @@ X12Forge is an automated EDI processing aid. Validation results reflect the SNIP
 ## Support & contact
 
 **Orbitech LLC**
-Website: https://orbitechllc.com · Legal & support: https://legal.orbitechllc.com
+Website: https://api.orbitechllc.com · [Terms](https://api.orbitechllc.com/terms) · [Privacy](https://api.orbitechllc.com/privacy)
 1250 Western Blvd, Ste L2 #423, Jacksonville, NC 28546, USA
 
 ## License

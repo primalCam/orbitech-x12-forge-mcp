@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "com.orbitechllc/x12-forge",
-  "title": "Orbitech X12Forge — ANSI X12 EDI & HIPAA Safe-Harbor De-ID MCP Server",
-  "description": "Deterministic Healthcare & 3PL ANSI X12 parser, SNIP 1-4 validator, 999 ack & HIPAA de-ID MCP.",
-  "version": "1.0.0",
+  "title": "Orbitech X12Forge — ANSI X12 EDI & Identifier Scrubber MCP Server",
+  "description": "Deterministic Healthcare & 3PL ANSI X12 parser, SNIP 1-4 validator, 999 ack & identifier scrubber.",
+  "version": "1.0.1",
   "websiteUrl": "https://api.orbitechllc.com/x12-forge",
   "vendor": {
     "name": "Orbitech LLC",
-    "url": "https://orbitechllc.com",
-    "legalUrl": "https://legal.orbitechllc.com",
+    "url": "https://api.orbitechllc.com",
+    "legalUrl": "https://api.orbitechllc.com/terms",
     "address": "1250 Western Blvd, Ste L2 #423, Jacksonville, NC 28546"
   },
   "remotes": [
@@ -64,7 +64,7 @@
     },
     {
       "name": "x12_deidentify",
-      "description": "Scrub all 18 HIPAA Safe-Harbor PHI identifiers (names, DOBs, SSNs, MRNs, addresses, ZIP3 rules, phone/email, subscriber IDs) from ANSI X12 EDI while preserving valid X12 structure and optional deterministic HMAC-SHA256 cross-file join keys."
+      "description": "X12Forge scrubs identifier fields modeled on the HIPAA Safe Harbor list; not for real patient data; no business associate agreement. It preserves valid X12 structure and supports optional deterministic HMAC-SHA256 cross-file join keys."
     }
   ]
 }

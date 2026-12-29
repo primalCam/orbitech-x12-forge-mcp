@@ -1,12 +1,12 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Orbitech X12Forge — ANSI X12 EDI & HIPAA Safe-Harbor De-ID API",
+    "title": "Orbitech X12Forge — ANSI X12 EDI & Identifier Scrubber API",
     "version": "1.0.0",
-    "description": "Deterministic Healthcare (835 ERA, 837P/837I Claims, 270/271 Eligibility, 834 Enrollment) & Supply-Chain/3PL (850 PO, 856 ASN, 810 Invoice, 204/214 Freight) ANSI X12 EDI Parser, SNIP Levels 1-4 Validator, 999 Implementation Acknowledgment Generator, and HIPAA Safe-Harbor 18-Identifier PHI Scrubber.",
+    "description": "Deterministic Healthcare (835 ERA, 837P/837I Claims, 270/271 Eligibility, 834 Enrollment) & Supply-Chain/3PL (850 PO, 856 ASN, 810 Invoice, 204/214 Freight) ANSI X12 EDI Parser, SNIP Levels 1-4 Validator, 999 Implementation Acknowledgment Generator, and identifier scrubber. X12Forge scrubs identifier fields modeled on the HIPAA Safe Harbor list; not for real patient data; no business associate agreement.",
     "contact": {
       "name": "Orbitech LLC",
-      "url": "https://orbitechllc.com"
+      "url": "https://api.orbitechllc.com"
     }
   },
   "servers": [
@@ -165,8 +165,8 @@
     "/v1/x12-forge/deidentify": {
       "post": {
         "operationId": "x12_deidentify",
-        "summary": "Scrub all 18 HIPAA Safe-Harbor PHI identifiers from ANSI X12 EDI",
-        "description": "Charges 1 credit. De-identifies patient/subscriber PHI while preserving valid X12 structure and optional deterministic HMAC-SHA256 cross-file join keys.",
+        "summary": "Scrub identifier fields from ANSI X12 EDI",
+        "description": "Charges 1 credit. X12Forge scrubs identifier fields modeled on the HIPAA Safe Harbor list; not for real patient data; no business associate agreement. It preserves valid X12 structure and supports optional deterministic HMAC-SHA256 cross-file join keys.",
         "requestBody": {
           "required": true,
           "content": {
@@ -209,7 +209,7 @@
         },
         "responses": {
           "200": {
-            "description": "De-identified X12 EDI, counts by PHI category, and replacement sample."
+            "description": "Scrubbed X12 EDI, counts by identifier category, and replacement sample."
           },
           "402": {
             "description": "Payment Required."
